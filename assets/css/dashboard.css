@@ -1,0 +1,89 @@
+body {
+    box-sizing: border-box;
+}
+.sidebar-transition {
+    transition: transform 0.3s ease-in-out;
+}
+.fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.progress-bar {
+    transition: width 0.3s ease-in-out;
+}
+.card-hover {
+    transition: all 0.2s ease-in-out;
+}
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Mobile optimizations */
+/* =============================================== */
+/* ===         Responsive Table Styling        === */
+/* =============================================== */
+
+/* Target layar dengan lebar maksimum 768px (ukuran tablet potret ke bawah) */
+@media screen and (max-width: 768px) {
+    .responsive-table thead {
+        /* Sembunyikan header tabel asli */
+        display: none;
+    }
+
+    .responsive-table tr {
+        /* Setiap baris menjadi kartu */
+        display: block;
+        margin-bottom: 1.5rem; /* Jarak antar kartu */
+        border: 1px solid #e2e8f0;
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+
+    .responsive-table td {
+        /* Setiap sel menumpuk secara vertikal */
+        display: block;
+        text-align: right; /* Posisikan data di kanan */
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid #f1f5f9;
+        position: relative;
+    }
+    
+    .responsive-table td:last-child {
+        border-bottom: none; /* Hapus border di sel terakhir */
+    }
+
+    /* Sel pertama (nama anggota) dijadikan header kartu */
+    .responsive-table td:first-child {
+        background-color: #f8fafc;
+        font-weight: bold;
+        text-align: left; /* Nama rata kiri */
+        font-size: 1.1em;
+    }
+
+    /* Gunakan atribut 'data-label' untuk membuat label di kiri */
+    .responsive-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 1rem;
+        font-weight: 600;
+        color: #4b5563;
+        text-align: left;
+    }
+
+    /* Khusus untuk sel Aksi agar tombolnya tetap di kanan */
+    .responsive-table td[data-label="Aksi"] {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+    .responsive-table td[data-label="Aksi"]::before {
+       position: static; /* Kembalikan posisi label agar sejajar */
+       margin-right: auto; /* Dorong tombol ke kanan */
+    }
+}
+
